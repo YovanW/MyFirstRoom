@@ -1,43 +1,37 @@
 package kelas.paba.myfirstroom
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
-import kelas.paba.myfirstroom.database.Note
 import kelas.paba.myfirstroom.database.NoteRoomDatabase
-import kelas.paba.myfirstroom.databinding.ActivityTambahDataBinding
-import kelas.paba.myfirstroom.helper.DateHelper.getCurrentDate
+import kelas.paba.myfirstroom.databinding.ActivityMainBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityTambahDataBinding
-    private lateinit var DB: NoteRoomDatabase
-    private var tanggal: String = getCurrentDate()
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var DB: NoteRoomDatabase   
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityTambahDataBinding.inflate(layoutInflater)
+        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         DB = NoteRoomDatabase.getDatabase(this)
 
-        binding.btnTambah.setOnClickListener {
-            CoroutineScope(Dispatchers.IO).launch {
-                DB.noteDao().insert(
-                    Note(
-                        id = 0,
-                        judul = binding.etJudul.text.toString(),
-                        deskripsi = binding.etDeskripsi.text.toString(),
-                        tanggal = tanggal
-                    )
-                )
-                withContext(Dispatchers.Main) {
-                    finish()
-                }
-            }
+        binding.fabAdd.setOnClickListener {
+            startActivity(Intent(this, TambahData::class.java))
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        CoroutineScope(Dispatchers.IO).launch {
+            val arNote = DB.noteDao().selectAll()
+            Log.d("data ROOM", arNote.toString())
         }
     }
 }
