@@ -3,47 +3,48 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="10dp"
+    android:layout_height="match_parent"
     android:padding="16dp">
 
-    <TextView
+    <EditText
         android:id="@+id/etJudul"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Judul"
+        android:hint="Judul"
+        android:inputType="text"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
-    <TextView
+    <EditText
         android:id="@+id/etDeskripsi"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="292dp"
-        android:text="Deskripsi"
+        android:layout_marginTop="16dp"
+        android:hint="Deskripsi"
+        android:inputType="textMultiLine"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/etJudul" />
 
     <Button
         android:id="@+id/btnTambah"
-        android:layout_width="127dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="64dp"
-        android:layout_marginEnd="20dp"
-        android:text="Ubah"
-        app:layout_constraintEnd_toStartOf="@id/btnUpdate"
-        app:layout_constraintTop_toBottomOf="@id/etJudul" />
+        android:layout_marginTop="32dp"
+        android:text="Tambah"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etDeskripsi" />
 
     <Button
         android:id="@+id/btnUpdate"
-        android:layout_width="127dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="64dp"
-        android:text="Hapus"
+        android:layout_marginTop="32dp"
+        android:text="Update"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/etJudul" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etDeskripsi" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

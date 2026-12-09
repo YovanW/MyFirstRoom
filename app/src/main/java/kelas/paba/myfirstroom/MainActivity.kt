@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doOnTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import kelas.paba.myfirstroom.database.Note
 import kelas.paba.myfirstroom.database.NoteRoomDatabase
@@ -34,6 +35,23 @@ class MainActivity : AppCompatActivity() {
         binding.fabAdd.setOnClickListener {
             startActivity(Intent(this, TambahData::class.java))
         }
+
+        adapterN.setOnItemClickCallback(object : adapterNote.OnItemClickCallback {
+            override fun delData(dtNote: Note) {
+                CoroutineScope(Dispatchers.IO).launch {
+                    DB.noteDao().delete(dtNote)
+                    val data = DB.noteDao().selectAll()
+                    withContext(Dispatchers.Main) {
+                        arNote = data
+                        tampilkanData()
+                    }
+                }
+            }
+        })
+
+        binding.etSearch.doOnTextChanged { text, _, _, _ ->
+            tampilkanData(text?.toString().orEmpty().trim())
+        }
     }
 
     override fun onStart() {
@@ -43,8 +61,18 @@ class MainActivity : AppCompatActivity() {
             withContext(Dispatchers.Main) {
                 arNote = data
                 Log.d("data ROOM", arNote.toString())
-                adapterN.isiData(arNote)
+                tampilkanData()
             }
         }
+    }
+
+    private fun tampilkanData(
+        keyword: String = binding.etSearch.text?.toString().orEmpty().trim()
+    ) {
+        val hasil = if (keyword.isEmpty()) arNote else arNote.filter {
+            it.judul.orEmpty().contains(keyword, ignoreCase = true) ||
+                    it.deskripsi.orEmpty().contains(keyword, ignoreCase = true)
+        }
+        adapterN.isiData(hasil)
     }
 }

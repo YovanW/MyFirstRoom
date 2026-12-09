@@ -1,29 +1,27 @@
 package kelas.paba.myfirstroom.database
 
 import androidx.room.Dao
-
 import androidx.room.Delete
-
 import androidx.room.Insert
-
 import androidx.room.OnConflictStrategy
-
 import androidx.room.Query
 
 @Dao
-
 interface NoteDAO {
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     fun insert(not: Note)
 
-    @Query ("UPDATE note SET judul=:isi_judul, deskripsi=:isi_deskripsi WHERE id=:isi_id")
+    @Query("UPDATE note SET judul=:isi_judul, deskripsi=:isi_deskripsi WHERE id=:isi_id")
     fun update(isi_judul: String, isi_deskripsi: String, isi_id: Int)
 
     @Delete
     fun delete(note: Note)
 
-    @Query ("SELECT * FROM note ORDER BY id asc")
+    @Query("SELECT * FROM note ORDER BY id asc")
     fun selectAll(): MutableList<Note>
 
+    // step 46: fetch one note by id
+    @Query("SELECT * FROM note WHERE id = :noteId LIMIT 1")
+    suspend fun getNote(noteId: Int): Note
 }
